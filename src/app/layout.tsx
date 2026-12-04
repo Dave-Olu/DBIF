@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next"
 import type { Metadata } from "next";
 import { Fraunces, Work_Sans } from "next/font/google";
 import "./globals.css";
@@ -74,6 +75,7 @@ export default async function RootLayout({
             <PageTransition>{children}</PageTransition>
           </main>
         </PublicSiteShell>
+        <Analytics />
       </body>
     </html>
   );
