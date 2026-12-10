@@ -36,7 +36,17 @@ export async function removeItem(c: CollectionName, slug: string) {
 export async function getEvents(): Promise<EventItem[]> {
   const today = todayInLagos();
   const list = (await listItems("events")) as unknown as EventItem[];
-  return list.map((e) => ({
+  const slugs = new Set(list.map((event) => event.slug));
+  const announcedEventSlugs = new Set([
+    "turning-up-down-times-modakeke-dec-2026",
+    "winning-the-battles-before-2027",
+  ]);
+  const events = [
+    ...list,
+    ...seedEvents.filter((event) => announcedEventSlugs.has(event.slug) && !slugs.has(event.slug)),
+  ];
+
+  return events.map((e) => ({
     ...e,
     status: (e.endDate ?? e.date) >= today ? "upcoming" : "past",
   }));
