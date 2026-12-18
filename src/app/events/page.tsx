@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
 import { Container } from "@/components/Container";
 import { EventCard } from "@/components/EventCard";
+import { RegularServiceSchedule } from "@/components/RegularServiceSchedule";
 import { getUpcomingEvents, getPastEvents } from "@/lib/content";
 
 export const dynamic = "force-dynamic";
@@ -16,6 +17,7 @@ export default async function EventsPage() {
   return (
     <>
       <PageHeader title="Events" intro="Programs, conferences, and vigils across DBIF's locations." />
+      <RegularServiceSchedule />
       <Container className="py-12 sm:py-16">
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-ink/10 pb-5">
           <div>

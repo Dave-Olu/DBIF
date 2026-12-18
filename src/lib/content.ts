@@ -40,6 +40,9 @@ export async function getEvents(): Promise<EventItem[]> {
   const announcedEventSlugs = new Set([
     "turning-up-down-times-modakeke-dec-2026",
     "winning-the-battles-before-2027",
+    "school-of-marriage-overcoming-delay-2026-12-16",
+    "vigil-with-a-difference-abule-egba-2026-12-18",
+    "sunday-prayer-rain-achievable-goals-2026-12-20",
   ]);
   const events = [
     ...list,

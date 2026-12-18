@@ -5,6 +5,7 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { EventCard } from "@/components/EventCard";
 import { SermonListItem } from "@/components/SermonListItem";
 import { TestimonyCard } from "@/components/TestimonyCard";
+import { RegularServiceSchedule } from "@/components/RegularServiceSchedule";
 import { Button } from "@/components/Button";
 import { getUpcomingEvents } from "@/lib/content";
 import { sermons } from "@/data/sermons";
@@ -233,6 +234,8 @@ export default async function HomePage() {
           </Container>
         </section>
       )}
+
+      <RegularServiceSchedule />
 
       {featuredSermon && (
         <section className="py-20 sm:py-24">
